@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTHA ELECTRIC - Hisab &amp; Billing</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+              950: '#042f2e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #a4-print-root, #a4-print-root * {
+        visibility: visible;
+      }
+
+      #a4-print-root {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .no-print, #modal-overlay, #toast-container, nav, header {
+        display: none !important;
+      }
+
+      .a4-print-sheet {
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        overflow: visible !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .a4-print-sheet table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+
+      .a4-print-sheet thead {
+        display: table-header-group !important;
+      }
+
+      .a4-print-sheet tfoot {
+        display: table-footer-group !important;
+      }
+
+      .a4-print-sheet tr,
+      .a4-print-sheet .print-keep-together {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .a4-page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 8mm 12mm 8mm;
+    }
+
+    @page landscape_a4 {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- Custom Modal Container -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div id="modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto fade-in"></div>
+  </div>
+
+  <!-- Dedicated A4 Print Root (Strict Multi-Page Print Engine Target) -->
+  <div id="a4-print-root" class="hidden bg-white"></div>
+  <!-- Legacy alias kept for compatibility -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- =========================================================
+       SCREEN 1: EMAIL ID LOGIN / CREATE ACCOUNT
+  ========================================================== -->
+  <div id="screen-login" class="min-h-screen flex flex-col justify-center items-center p-4 bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 fade-in border border-teal-100">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-amber-300 flex items-center justify-center shadow-lg shadow-teal-900/20 mb-3 border-2 border-amber-400/40">
+          <i class="fa-solid fa-bolt text-3xl"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">ASTHA ELECTRIC</h1>
+        <p class="text-sm text-teal-700 font-semibold mt-0.5">Cloud Hisab, Billing &amp; Inventory</p>
+        <p class="text-xs text-slate-500 mt-1">Sign in with your Email ID to sync data across all phones</p>
+      </div>
+
+      <!-- Auth Mode Toggle -->
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-4 text-xs font-bold">
+        <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-lg bg-teal-700 text-white shadow-sm transition">Log In</button>
+        <button type="button" id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Create Account</button>
+      </div>
+
+      <form id="login-form" class="space-y-3.5">
+        <div>
+          <label for="login-email" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Email ID *</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-regular fa-envelope"></i></span>
+            <input id="login-email" type="email" required placeholder="e.g. admin@asthaelectric.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm font-medium transition" />
+          </div>
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Password *</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock"></i></span>
+            <input id="login-password" type="password" minlength="6" required placeholder="Min. 6 characters" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm font-medium transition" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none pt-0.5">
+          <input id="login-remember" type="checkbox" checked class="w-4 h-4 accent-teal-700 rounded" />
+          <span>Remember me (Auto-login on this device)</span>
+        </label>
+
+        <div id="login-error" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+
+        <button type="submit" id="btn-login-submit" class="w-full py-3.5 px-4 bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-teal-900/20 transition flex items-center justify-center gap-2 text-sm">
+          <span id="btn-login-text">Log In</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <button type="button" id="btn-demo-login" class="w-full py-2.5 px-4 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-semibold rounded-xl text-xs transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Quick Demo Login (admin@asthaelectric.com)</span>
+        </button>
+      </div>
+
+      <div class="mt-4 text-center">
+        <span id="cloud-status-login" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          Connecting cloud sync...
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 2: COMPANY CREATE / SELECT
+  ========================================================== -->
+  <div id="screen-company" class="min-h-screen hidden flex-col bg-slate-100">
+    <header class="bg-gradient-to-r from-slate-900 to-teal-900 text-white px-4 py-4 shadow-md border-b-2 border-amber-400">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 text-amber-300 flex items-center justify-center"><i class="fa-solid fa-building text-lg"></i></div>
+          <div>
+            <h1 class="font-bold text-base leading-tight">Select Company</h1>
+            <p id="company-screen-email" class="text-xs text-teal-200 truncate max-w-[180px] sm:max-w-xs"></p>
+          </div>
+        </div>
+        <button onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-3xl w-full mx-auto p-4 sm:p-6 flex-1 space-y-5 fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Your Businesses</h2>
+          <p class="text-xs text-slate-500">Tap a company to open Dashboard or create a new one.</p>
+        </div>
+        <button onclick="toggleCreateCompanyForm(true)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold shadow-md transition flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>Create Company</span>
+        </button>
+      </div>
+
+      <div id="create-company-card" class="hidden bg-white rounded-2xl shadow-lg border border-teal-200 p-5 fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-store text-teal-600"></i>New Company Details</h3>
+          <button onclick="toggleCreateCompanyForm(false)" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="create-company-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Company Name *</label>
+            <input id="cc-name" type="text" required placeholder="e.g. ASTHA ELECTRIC" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Address *</label>
+            <input id="cc-address" type="text" required placeholder="e.g. Amta, Howrah, WB - 711401" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number *</label>
+            <input id="cc-phone" type="tel" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">GSTN No</label>
+            <input id="cc-gstn" type="text" placeholder="e.g. 19AABCA1234F1Z5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 outline-none text-sm uppercase" />
+          </div>
+          <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+            <button type="button" onclick="toggleCreateCompanyForm(false)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-md">Save &amp; Open Dashboard</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="company-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 3: MAIN APP (DASHBOARD + 13 TABS)
+  ========================================================== -->
+  <div id="screen-app" class="min-h-screen hidden flex-col bg-slate-100 pb-20 no-print">
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-slate-900 to-teal-900 text-white shadow-md border-b-2 border-amber-400">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="btn-back-dashboard" onclick="openTab('dashboard')" class="hidden w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 transition" title="Back to Dashboard">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+          </button>
+          <div onclick="openTab('dashboard')" class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 cursor-pointer shadow">
+            <i class="fa-solid fa-bolt text-base"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-company-name" class="font-extrabold text-sm sm:text-base truncate leading-tight">ASTHA ELECTRIC</h1>
+            <p id="header-subtitle" class="text-[11px] text-teal-200 truncate">Dashboard Overview</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="manualSyncNow()" id="sync-badge" class="inline-flex items-center gap-1.5 text-[10px] font-bold bg-teal-800 hover:bg-teal-700 text-teal-100 px-2.5 py-1.5 rounded-full border border-teal-600/50 transition" title="Tap to Sync Now">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span class="hidden sm:inline">Synced</span>
+            <i class="fa-solid fa-rotate text-[9px]"></i>
+          </button>
+          <button onclick="openCompanyScreen()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition flex items-center gap-1.5" title="Switch Company">
+            <i class="fa-solid fa-building"></i>
+            <span class="hidden sm:inline">Company</span>
+          </button>
+          <button onclick="logoutUser()" class="px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 text-[11px] font-semibold transition flex items-center gap-1.5" title="Switch Email / Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden sm:inline">Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/40 border-t border-white/10">
+        <div id="top-tab-strip" class="max-w-6xl mx-auto px-2 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+      </div>
+    </header>
+
+    <main id="app-main-content" class="max-w-6xl w-full mx-auto p-3 sm:p-5 flex-1"></main>
+
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30 no-print">
+      <div class="max-w-6xl mx-auto grid grid-cols-5">
+        <button onclick="openTab('dashboard')" data-nav="dashboard" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-teal-700">
+          <i class="fa-solid fa-house text-base"></i>
+          <span class="text-[10px] font-semibold mt-0.5">Home</span>
+        </button>
+        <button onclick="openTab('normal-bill')" data-nav="normal-bill" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-slate-500">
+          <i class="fa-solid fa-file-invoice text-base"></i>
+          <span class="text-[10px] font-semibold mt-0.5">Normal Bill</span>
+        </button>
+        <button onclick="openTab('purchase')" data-nav="purchase" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-slate-500">
+          <i class="fa-solid fa-cart-shopping text-base"></i>
+          <span class="text-[10px] font-semibold mt-0.5">Purchase</span>
+        </button>
+        <button onclick="openTab('products')" data-nav="products" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-slate-500">
+          <i class="fa-solid fa-boxes-stacked text-base"></i>
+          <span class="text-[10px] font-semibold mt-0.5">Products</span>
+        </button>
+        <button onclick="openTab('creditors')" data-nav="creditors" class="bottom-nav-btn flex flex-col items-center justify-center py-2 text-slate-500">
+          <i class="fa-solid fa-building-columns text-base"></i>
+          <span class="text-[10px] font-semibold mt-0.5">Creditors</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (FIREBASE + LOCALSTORAGE FALLBACK)
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'astha-electric-default';
+    const LOCAL_KEY_PREFIX = 'astha_electric_ws_v5_';
+    const LAST_EMAIL_KEY = 'astha_electric_last_email';
+
+    let db = null;
+    let auth = null;
+    let fbUser = null;
+    let isCloudReady = false;
+    let unsubscribeSnapshot = null;
+    let authMode = 'login';
+    let lastSyncedAt = '';
+    let isRemoteApplying = false;
+
+    window.setAuthMode = (mode) => {
+      authMode = mode;
+      const loginBtn = document.getElementById('auth-tab-login');
+      const signupBtn = document.getElementById('auth-tab-signup');
+      const submitText = document.getElementById('btn-login-text');
+      const errBox = document.getElementById('login-error');
+      if (errBox) errBox.classList.add('hidden');
+      if (mode === 'signup') {
+        signupBtn.className = 'py-2 rounded-lg bg-teal-700 text-white shadow-sm transition';
+        loginBtn.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        submitText.textContent = 'Create Account & Start';
+      } else {
+        loginBtn.className = 'py-2 rounded-lg bg-teal-700 text-white shadow-sm transition';
+        signupBtn.className = 'py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        submitText.textContent = 'Log In';
+      }
+    };
+
+    function showLoginError(msg) {
+      const box = document.getElementById('login-error');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function setSyncStatus(status) {
+      const badge = document.getElementById('sync-badge');
+      const loginBadge = document.getElementById('cloud-status-login');
+      if (status === 'syncing') {
+        if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span><span class="hidden sm:inline">Syncing...</span><i class="fa-solid fa-rotate fa-spin text-[9px]"></i>`;
+      } else if (status === 'synced') {
+        if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="hidden sm:inline">Synced</span><i class="fa-solid fa-cloud-check text-[9px]"></i>`;
+        if (loginBadge) loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cloud + Offline Sync Ready`;
+      } else {
+        if (badge) badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span class="hidden sm:inline">Offline</span><i class="fa-solid fa-wifi text-[9px]"></i>`;
+        if (loginBadge) loginBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-teal-500"></span> Offline Local Cache Ready`;
+      }
+    }
+
+    function getActiveCompany() {
+      return state.companies.find(c => c.id === state.activeCompanyId) || state.companies[0] || null;
+    }
+
+    function getData() {
+      const comp = getActiveCompany();
+      if (!comp) return null;
+      if (!state.companyData[comp.id]) {
+        state.companyData[comp.id] = createSeedCompanyData();
+      }
+      const d = state.companyData[comp.id];
+      if (!Array.isArray(d.suppliers)) d.suppliers = [];
+      if (!Array.isArray(d.supplierPayments)) d.supplierPayments = [];
+      if (!Array.isArray(d.purchases)) d.purchases = [];
+      if (!d.counters) d.counters = { normal: 1042, gst: 561, nbrand: 3001, purchase: 101 };
+      if (!d.counters.purchase) d.counters.purchase = 101;
+      return d;
+    }
+
+    function getSafeEmailKey(email) {
+      return (email || 'guest').toLowerCase().replace(/[^a-z0-9]/g, '_');
+    }
+
+    function saveToLocal(email) {
+      try {
+        const key = LOCAL_KEY_PREFIX + getSafeEmailKey(email);
+        localStorage.setItem(key, JSON.stringify({
+          userEmail: state.userEmail,
+          companies: state.companies,
+          companyData: state.companyData
+        }));
+      } catch (e) {
+        console.warn('localStorage save warning:', e);
+      }
+    }
+
+    function loadFromLocal(email) {
+      try {
+        const key = LOCAL_KEY_PREFIX + getSafeEmailKey(email);
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.companies = parsed.companies || [];
+          state.companyData = parsed.companyData || {};
+          return true;
+        }
+      } catch (e) {
+        console.warn('localStorage load warning:', e);
+      }
+      return false;
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          isCloudReady = true;
+          setSyncStatus('synced');
+
+          onAuthStateChanged(auth, async (user) => {
+            if (user && !user.isAnonymous && user.email) {
+              fbUser = user;
+              state.userEmail = user.email;
+              await loadAndSubscribeState(user.email);
+              openCompanyScreen();
+            } else if (user) {
+              fbUser = user;
+            }
+          });
+        } else {
+          setSyncStatus('offline');
+        }
+      } catch (err) {
+        console.warn('Firebase fallback to localStorage:', err);
+        isCloudReady = false;
+        setSyncStatus('offline');
+      }
+    }
+
+    function getUserDocRef(email) {
+      if (fbUser && !fbUser.isAnonymous && fbUser.uid) {
+        return doc(db, 'artifacts', appId, 'users', fbUser.uid, 'workspaces', 'main');
+      }
+      const emailKey = getSafeEmailKey(email);
+      return doc(db, 'artifacts', appId, 'public', 'data', `astha_workspace_${emailKey}`);
+    }
+
+    async function saveState() {
+      if (!state.userEmail) return;
+      saveToLocal(state.userEmail);
+      if (!isCloudReady || !db) {
+        setSyncStatus('offline');
+        return;
+      }
+      if (!fbUser) {
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          fbUser = auth.currentUser;
+        } catch (e) {
+          setSyncStatus('offline');
+          return;
+        }
+      }
+      if (isRemoteApplying) return;
+      setSyncStatus('syncing');
+      try {
+        const docRef = getUserDocRef(state.userEmail);
+        lastSyncedAt = new Date().toISOString();
+        await setDoc(docRef, {
+          userEmail: state.userEmail,
+          uid: fbUser?.uid || '',
+          companies: state.companies,
+          companyData: JSON.stringify(state.companyData),
+          updatedAt: lastSyncedAt
+        });
+        setSyncStatus('synced');
+      } catch (err) {
+        console.warn('Cloud save error:', err);
+        setSyncStatus('offline');
+      }
+    }
+
+    window.manualSyncNow = async () => {
+      if (!state.userEmail) return;
+      await saveState();
+      showToast('Data synced to your Email ID cloud account!');
+    };
+
+    async function loadAndSubscribeState(email) {
+      const hadLocal = loadFromLocal(email);
+      if (!isCloudReady || !db) {
+        if (!hadLocal) {
+          ensureSeedCompany();
+          saveToLocal(email);
+        }
+        setSyncStatus('offline');
+        return;
+      }
+      if (!fbUser) {
+        try {
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          fbUser = auth.currentUser;
+        } catch (e) {
+          setSyncStatus('offline');
+          return;
+        }
+      }
+      const docRef = getUserDocRef(email);
+      setSyncStatus('syncing');
+      try {
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const d = snap.data();
+          state.companies = d.companies || [];
+          state.companyData = d.companyData ? JSON.parse(d.companyData) : {};
+          lastSyncedAt = d.updatedAt || '';
+          saveToLocal(email);
+          setSyncStatus('synced');
+        } else {
+          ensureSeedCompany();
+          await saveState();
+        }
+      } catch (err) {
+        console.warn('Cloud load error, using local:', err);
+        if (!hadLocal) ensureSeedCompany();
+        setSyncStatus('offline');
+      }
+
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.updatedAt && d.updatedAt === lastSyncedAt) return;
+          isRemoteApplying = true;
+          state.companies = d.companies || [];
+          state.companyData = d.companyData ? JSON.parse(d.companyData) : {};
+          lastSyncedAt = d.updatedAt || '';
+          saveToLocal(email);
+          setSyncStatus('synced');
+          if (!document.getElementById('screen-company').classList.contains('hidden')) {
+            renderCompanyList();
+          }
+          isRemoteApplying = false;
+        }
+      }, (err) => {
+        console.warn('Snapshot err:', err);
+        setSyncStatus('offline');
+      });
+    }
+
+    window.logoutUser = async () => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      try {
+        if (auth) await signOut(auth);
+      } catch (e) {}
+      localStorage.removeItem(LAST_EMAIL_KEY);
+      state.userEmail = '';
+      state.activeCompanyId = '';
+      fbUser = null;
+      document.getElementById('screen-app').classList.add('hidden');
+      document.getElementById('screen-company').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      showToast('Logged out. You can sign in with any Email ID.', 'info');
+    };
+
+    // Live supplier/creditor payable balance: Opening Payable + Purchases - Supplier Payments
+    window.getSupplierPayable = (supplierId) => {
+      const data = getData();
+      if (!data || !supplierId) return 0;
+      const supp = data.suppliers.find(s => s.id === supplierId);
+      const opening = Number(supp?.openingPayable || 0);
+      const purchased = (data.purchases || []).filter(p => p.supplierId === supplierId).reduce((s, p) => s + Number(p.subtotal || 0), 0);
+      const paid = data.supplierPayments.filter(p => p.supplierId === supplierId).reduce((s, p) => s + Number(p.amount || 0), 0);
+      return opening + purchased - paid;
+    };
+
+    // =========================================================
+    // UNIFIED A4 MULTI-PAGE PRINT ENGINE
+    // =========================================================
+    let currentPrintConfig = null;
+
+    function applyPrintPageOrientation(orientation) {
+      let styleEl = document.getElementById('dynamic-a4-page-style');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'dynamic-a4-page-style';
+        document.head.appendChild(styleEl);
+      }
+      if (orientation === 'landscape') {
+        styleEl.textContent = `@page { size: A4 landscape; margin: 8mm; }`;
+      } else {
+        styleEl.textContent = `@page { size: A4 portrait; margin: 10mm 8mm 12mm 8mm; }`;
+      }
+    }
+
+    function buildA4DocumentHtml(config) {
+      const comp = getActiveCompany() || {
+        name: 'ASTHA ELECTRIC',
+        address: 'AMTA, GUJARPUR, NEAR PETROL PUMP, SALIGHATA, HOWRAH - 711401',
+        phone: '+91 9735634464 / 8617593638',
+        gstn: '19ACHFA0659G1ZD'
+      };
+      const orientation = config.orientation || 'portrait';
+      const totalRows = config.rowCount || 0;
+      const rowsPerPage = orientation === 'landscape' ? 24 : 28;
+      const estimatedPages = Math.max(1, Math.ceil(totalRows / rowsPerPage));
+
+      const isGst = config.docType === 'gst';
+      const headerHtml = isGst ? `
+        <div class="border-2 border-slate-900 mb-3">
+          <div class="text-center text-[11px] font-extrabold tracking-wider border-b border-slate-900 py-1 uppercase">
+            GST INVOICE (ORIGINAL FOR RECIPIENT)
+          </div>
+          <div class="text-center py-2.5 px-3 border-b border-slate-900">
+            <div class="text-xl font-black tracking-tight text-slate-950">${comp.name}</div>
+            <div class="text-[11px] text-slate-700 font-medium">${comp.address}</div>
+            <div class="text-[11px] text-slate-700 font-medium">Mob: ${comp.phone}</div>
+            ${comp.gstn ? `<div class="text-[11px] font-extrabold text-slate-900 mt-0.5">GSTIN: ${comp.gstn}</div>` : ''}
+          </div>
+          ${config.metaHtml || ''}
+        </div>
+      ` : `
+        <div class="border-b-2 border-slate-900 pb-2.5 mb-3 flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">${config.docBadge || 'A4 DOCUMENT'}</div>
+            <h1 class="text-lg font-black text-slate-950 leading-tight">${comp.name}</h1>
+            <p class="text-[11px] text-slate-600">${comp.address}</p>
+            <p class="text-[11px] text-slate-700 font-medium">Mob: ${comp.phone} ${comp.gstn ? '• GSTIN: ' + comp.gstn : ''}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-extrabold text-slate-900">${config.title || 'Statement'}</div>
+            ${config.subtitle ? `<div class="text-[10px] text-slate-500 mt-0.5">${config.subtitle}</div>` : ''}
+            <div class="text-[10px] font-bold text-slate-600 mt-1">Format: A4 ${orientation.toUpperCase()} • Est. Pages: ${estimatedPages}</div>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="a4-print-sheet text-slate-900 bg-white" data-orientation="${orientation}">
+          ${headerHtml}
+          <div class="a4-body-flow">
+            ${config.bodyHtml || ''}
+          </div>
+          ${config.summaryHtml ? `<div class="print-keep-together mt-3">${config.summaryHtml}</div>` : ''}
+          <div class="print-keep-together mt-6 pt-3 border-t border-slate-300 flex items-end justify-between text-[11px] text-slate-600">
+            <div>
+              <div>Generated on: ${todayStr()} ${nowTimeStr()}</div>
+              <div class="text-[10px] text-slate-400">Multi-page A4 auto-flow enabled • Repeating headers active</div>
+            </div>
+            <div class="text-right">
+              <div class="font-bold text-slate-800">for (${comp.name})</div>
+              <div class="mt-6 font-semibold text-slate-900">Authorized Signatory</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.printA4Document = (config) => {
+      currentPrintConfig = {
+        orientation: config.orientation || 'portrait',
+        docType: config.docType || 'standard',
+        docBadge: config.docBadge || 'A4 STATEMENT',
+        title: config.title || 'Document',
+        subtitle: config.subtitle || '',
+        metaHtml: config.metaHtml || '',
+        bodyHtml: config.bodyHtml || '',
+        summaryHtml: config.summaryHtml || '',
+        rowCount: config.rowCount || 0
+      };
+      renderPrintPreviewModal();
+    };
+
+    function renderPrintPreviewModal() {
+      if (!currentPrintConfig) return;
+      const previewHtml = buildA4DocumentHtml(currentPrintConfig);
+      openModal(`
+        <div class="p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900">A4 Print Preview</h3>
+              <p class="text-[11px] text-slate-500">Content automatically flows across A4 pages with repeating headers</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
+                <button type="button" onclick="switchPrintOrientation('portrait')" class="px-3 py-1 rounded-lg ${currentPrintConfig.orientation === 'portrait' ? 'bg-slate-900 text-amber-300' : 'text-slate-600'}">Portrait</button>
+                <button type="button" onclick="switchPrintOrientation('landscape')" class="px-3 py-1 rounded-lg ${currentPrintConfig.orientation === 'landscape' ? 'bg-slate-900 text-amber-300' : 'text-slate-600'}">Landscape</button>
+              </div>
+              <button type="button" onclick="executeA4Print()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-print"></i> Print A4
+              </button>
+              <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+          <div class="bg-slate-200/80 p-3 sm:p-4 rounded-xl overflow-x-auto max-h-[65vh]">
+            <div class="bg-white shadow-md p-4 sm:p-6 mx-auto ${currentPrintConfig.orientation === 'landscape' ? 'min-w-[760px]' : 'max-w-[595px]'}">
+              ${previewHtml}
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    window.switchPrintOrientation = (orientation) => {
+      if (!currentPrintConfig) return;
+      currentPrintConfig.orientation = orientation;
+      renderPrintPreviewModal();
+    };
+
+    window.executeA4Print = () => {
+      if (!currentPrintConfig) return;
+      applyPrintPageOrientation(currentPrintConfig.orientation);
+      const printRoot = document.getElementById('a4-print-root');
+      printRoot.innerHTML = buildA4DocumentHtml(currentPrintConfig);
+      printRoot.classList.remove('hidden');
+      closeModal();
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          printRoot.classList.add('hidden');
+          printRoot.innerHTML = '';
+          applyPrintPageOrientation('portrait');
+        }, 350);
+      }, 120);
+    };
+
+    function buildBillA4Config(mode, billNo, date, custName, custPhone, custAddress, items, subtotal, taxTotal, total, paidToday, prevDue, custGstin) {
+      const isGst = mode === 'gst';
+      const isNBrand = mode === 'nbrand';
+      const showBrandColor = mode === 'normal';
+      const rowsHtml = items.map((it, i) => `
+        <tr>
+          <td class="border border-slate-800 p-1.5 text-center">${i + 1}</td>
+          <td class="border border-slate-800 p-1.5 font-semibold">
+            ${it.name}
+            ${showBrandColor && it.color ? `<span class="text-[10px] text-slate-600">(${it.color})</span>` : ''}
+            ${it.serialNo ? `<div class="text-[10px] text-slate-600">SERIAL NO- ${it.serialNo}</div>` : ''}
+          </td>
+          ${isGst ? `<td class="border border-slate-800 p-1.5 text-center">${it.hsn || '8536'}</td>` : ''}
+          ${showBrandColor ? `<td class="border border-slate-800 p-1.5">${it.brand || '-'}</td>` : ''}
+          <td class="border border-slate-800 p-1.5 text-right font-bold">${it.qty}</td>
+          <td class="border border-slate-800 p-1.5">${it.unit || 'Pcs'}</td>
+          <td class="border border-slate-800 p-1.5 text-right">${Number(it.rate || 0).toFixed(2)}</td>
+          <td class="border border-slate-800 p-1.5 text-right font-bold">${Number(it.amount || 0).toFixed(2)}</td>
+        </tr>
+      `).join('');
+
+      const tableHtml = `
+        <table class="w-full text-[11px] border-collapse border border-slate-900">
+          <thead>
+            <tr class="bg-slate-100 text-slate-950 font-extrabold">
+              <th class="border border-slate-800 p-1.5 w-10 text-center">S.N.</th>
+              <th class="border border-slate-800 p-1.5 text-left">${isGst ? 'Description of Goods / Service' : 'Description'}</th>
+              ${isGst ? '<th class="border border-slate-800 p-1.5 w-16 text-center">HSN</th>' : ''}
+              ${showBrandColor ? '<th class="border border-slate-800 p-1.5 text-left">Brand</th>' : ''}
+              <th class="border border-slate-800 p-1.5 w-14 text-right">QTY</th>
+              <th class="border border-slate-800 p-1.5 w-14 text-left">Units</th>
+              <th class="border border-slate-800 p-1.5 w-20 text-right">RATE</th>
+              <th class="border border-slate-800 p-1.5 w-24 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      const summaryHtml = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 border border-slate-900 p-2.5 text-[11px]">
+          <div class="flex flex-col justify-between">
+            <div><span class="font-bold">Taxable Value:</span> ${formatINR(subtotal)}</div>
+            ${prevDue ? `<div><span class="font-bold text-rose-700">Previous Due Adjusted:</span> ${formatINR(prevDue)}</div>` : ''}
+            <div><span class="font-bold text-emerald-700">Paid Today:</span> ${formatINR(paidToday || 0)}</div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between"><span>TOTAL</span><span class="font-bold">${formatINR(subtotal)}</span></div>
+            ${isGst ? `
+              <div class="flex justify-between"><span>INCLUDED CGST (${((taxTotal / Math.max(1, subtotal)) * 50).toFixed(1)}%)</span><span>${formatINR(taxTotal / 2)}</span></div>
+              <div class="flex justify-between"><span>INCLUDED SGST (${((taxTotal / Math.max(1, subtotal)) * 50).toFixed(1)}%)</span><span>${formatINR(taxTotal / 2)}</span></div>
+            ` : ''}
+            <div class="flex justify-between text-xs font-black border-t border-slate-900 pt-1"><span>GRAND TOTAL</span><span>${formatINR(total + (prevDue || 0))}</span></div>
+          </div>
+        </div>
+      `;
+
+      return {
+        orientation: 'portrait',
+        docType: isGst ? 'gst' : 'standard',
+        docBadge: isGst ? 'GST INVOICE' : isNBrand ? 'N BRAND BILL' : 'NORMAL BILL',
+        title: `${billNo}`,
+        subtitle: `Date: ${date}`,
+        metaHtml: `
+          <div class="grid grid-cols-2 gap-2 px-3 py-2 text-[11px]">
+            <div>
+              <div><span class="font-bold">Bill To:</span> ${custName}</div>
+              <div><span class="font-bold">Address:</span> ${custAddress || '-'} ${custPhone ? '• Ph: ' + custPhone : ''}</div>
+              ${isGst ? `<div><span class="font-bold">GSTIN:</span> ${custGstin || ''}</div>` : ''}
+            </div>
+            <div class="text-right">
+              <div><span class="font-bold">Inv. No:</span> ${billNo}</div>
+              <div><span class="font-bold">Inv. Date:</span> ${date}</div>
+            </div>
+          </div>
+        `,
+        bodyHtml: tableHtml,
+        summaryHtml,
+        rowCount: items.length
+      };
+    }
+
+    window.printBrandLedgerA4 = () => {
+      const card = document.getElementById('brand-ledger-print-card');
+      if (!card) return;
+      if (shouldPrint) {
+        const applyPrev = document.getElementById('bill-apply-prev-due')?.checked ?? true;
+        const prevDue = applyPrev ? Number(document.getElementById('bill-prev-due')?.value || 0) : 0;
+        const custObj = data.customers.find(c => c.id === custId);
+        printA4Document(buildBillA4Config(
+          mode, billNo, date, custName, custPhone, custAddress,
+          items, subtotal, taxTotal, total, paidToday, prevDue, custObj?.gstn || ''
+        ));
+      } else {
+        renderBillView(document.getElementById('app-main-content'), mode);
+      }
+    };
+
+    // =========================================================
+    // AMOUNT RECEIVED TAB (Received + Payment Sub-Tabs)
+    // =========================================================
+    function renderReceivedView(container) {
+      const data = getData();
+      const totalReceived = data.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalSupplierPaid = data.supplierPayments.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalCustomerDue = data.customers.reduce((s, c) => s + Math.max(0, getCustomerDue(c.id)), 0);
+      const totalSupplierPayable = data.suppliers.reduce((s, sp) => s + Math.max(0, getSupplierPayable(sp.id)), 0);
+
+      container.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Customer Received</div>
+              <div class="text-base font-extrabold text-emerald-600 mt-0.5">${formatINRShort(totalReceived)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Customer Due Left</div>
+              <div class="text-base font-extrabold text-rose-600 mt-0.5">${formatINRShort(totalCustomerDue)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Creditor Paid</div>
+              <div class="text-base font-extrabold text-indigo-700 mt-0.5">${formatINRShort(totalSupplierPaid)}</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200">
+              <div class="text-[10px] font-bold text-slate-500 uppercase">Creditor Payable Left</div>
+              <div class="text-base font-extrabold text-amber-700 mt-0.5">${formatINRShort(totalSupplierPayable)}</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onclick="receivedSubTab='received'; renderReceivedView(document.getElementById('app-main-content'));"
+              class="py-2.5 px-4 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 ${receivedSubTab === 'received' ? 'bg-teal-700 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}"
+            >
+              <i class="fa-solid fa-arrow-down-left"></i>
+              <span>Received (Customer Collection)</span>
+            </button>
+            <button
+              type="button"
+              onclick="receivedSubTab='payment'; renderReceivedView(document.getElementById('app-main-content'));"
+              class="py-2.5 px-4 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 ${receivedSubTab === 'payment' ? 'bg-slate-900 text-amber-300 shadow-sm' : 'text-slate-600 hover:bg-slate-50'}"
+            >
+              <i class="fa-solid fa-arrow-up-right"></i>
+              <span>Payment (Creditor / Company)</span>
+            </button>
+          </div>
+
+          <div id="received-subtab-body"></div>
+        </div>
+      `;
+
+      if (receivedSubTab === 'received') renderReceivedSubTab(document.getElementById('received-subtab-body'));
+      else renderSupplierPaymentSubTab(document.getElementById('received-subtab-body'));
+    }
+
+    function renderReceivedSubTab(body) {
+      const data = getData();
+      body.innerHTML = `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Record Customer Payment Received</h3>
+                <p class="text-[11px] text-slate-500">Automatically deducts from customer due &amp; posts to Customer Ledger</p>
+              </div>
+              <button type="button" onclick="openQuickAddCustomerModal()" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">
+                <i class="fa-solid fa-user-plus mr-1"></i>Quick Add
+              </button>
+            </div>
+
+            <form id="recv-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="sm:col-span-2">
+                <label class="font-semibold text-slate-700 block mb-1">Customer Name *</label>
+                <select id="recv-cust" required onchange="onRecvCustomerChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold outline-none focus:border-teal-600">
+                  <option value="">-- Select Customer --</option>
+                  ${data.customers.map(c => `<option value="${c.id}">${c.name} ${c.shopName ? '(' + c.shopName + ')' : ''} — Due: ₹${getCustomerDue(c.id).toFixed(0)}</option>`).join('')}
+                </select>
+                <p id="recv-due-hint" class="text-[11px] text-rose-600 font-semibold mt-1"></p>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Amount Received (₹) *</label>
+                <input id="recv-amt" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40 font-extrabold text-emerald-800 outline-none focus:border-emerald-600" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Date *</label>
+                <input id="recv-date" type="date" required value="${todayStr()}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold outline-none" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Time *</label>
+                <input id="recv-time" type="time" required value="${nowTimeStr()}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold outline-none" />
+              </div>
+    window.viewPurchaseDetails = (purId) => {
+      const data = getData();
+      const pu = (data.purchases || []).find(p => p.id === purId);
+      if (!pu) return;
+      openModal(`
+        <div class="p-5 space-y-4">
+          <div class="flex items-center justify-between border-b pb-3">
+            <div>
+              <h3 class="font-bold text-base text-slate-900">Purchase: ${pu.invoiceNo}</h3>
+              <p class="text-xs text-slate-500">${pu.supplierName} • Date: ${pu.date}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="printPurchaseVoucherA4('${pu.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-print"></i> Print A4</button>
+              <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left">
+              <thead><tr class="bg-slate-100"><th class="p-2">Item</th><th class="p-2">Brand</th><th class="p-2 text-right">Qty</th><th class="p-2 text-right">Rate</th><th class="p-2 text-right">Amount</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${(pu.items || []).map(it => `<tr><td class="p-2 font-semibold">${it.name}</td><td class="p-2">${it.brand}</td><td class="p-2 text-right">${it.qty} ${it.unit}</td><td class="p-2 text-right">${formatINR(it.rate)}</td><td class="p-2 text-right font-bold">${formatINR(it.amount)}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1">
+            <div class="flex justify-between"><span>Subtotal</span><strong>${formatINR(pu.subtotal)}</strong></div>
+            <div class="flex justify-between text-emerald-700"><span>Paid Now</span><strong>-${formatINR(pu.paidNow || 0)}</strong></div>
+            <div class="flex justify-between text-rose-600 font-bold border-t pt-1"><span>Balance Added to Creditor</span><span>${formatINR(pu.balanceAdded ?? (pu.subtotal - (pu.paidNow || 0)))}</span></div>
+          </div>
+        </div>
+      `);
+    };
+
+    window.printPurchaseVoucherA4 = (purId) => {
+      const data = getData();
+      const pu = (data.purchases || []).find(p => p.id === purId);
+      if (!pu) return;
+      const bodyHtml = `
+        <div class="mb-2 text-[11px] font-bold">Supplier: ${pu.supplierName} • Invoice: ${pu.invoiceNo} • Date: ${pu.date}</div>
+        <table class="w-full text-[11px] border-collapse border border-slate-800">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="border border-slate-800 p-1.5 text-left">Item</th>
+              <th class="border border-slate-800 p-1.5 text-left">Brand</th>
+              <th class="border border-slate-800 p-1.5 text-right">Qty</th>
+              <th class="border border-slate-800 p-1.5 text-right">Rate</th>
+              <th class="border border-slate-800 p-1.5 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${(pu.items || []).map(it => `
+              <tr>
+                <td class="border border-slate-800 p-1.5 font-semibold">${it.name}</td>
+                <td class="border border-slate-800 p-1.5">${it.brand}</td>
+                <td class="border border-slate-800 p-1.5 text-right">${it.qty} ${it.unit}</td>
+                <td class="border border-slate-800 p-1.5 text-right">${formatINR(it.rate)}</td>
+                <td class="border border-slate-800 p-1.5 text-right font-bold">${formatINR(it.amount)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      const summaryHtml = `
+        <div class="border border-slate-800 p-2.5 text-[11px] flex justify-between font-bold">
+          <span>Subtotal: ${formatINR(pu.subtotal)}</span>
+          <span class="text-emerald-700">Paid Now: ${formatINR(pu.paidNow || 0)}</span>
+          <span class="text-rose-700">Added Due: ${formatINR(pu.balanceAdded ?? (pu.subtotal - (pu.paidNow || 0)))}</span>
+        </div>
+      `;
+      printA4Document({
+        orientation: 'portrait',
+        docBadge: 'PURCHASE VOUCHER',
+        title: `Purchase ${pu.invoiceNo}`,
+        subtitle: `Supplier: ${pu.supplierName}`,
+        bodyHtml,
+        summaryHtml,
+        rowCount: (pu.items || []).length
+      });
+    };
+    window.printCreditorLedgerA4 = () => {
+      const card = document.getElementById('creditor-ledger-print-card');
+      if (!card) return;
+      const tableEl = card.querySelector('table');
+      const rowCount = tableEl ? tableEl.querySelectorAll('tbody tr').length : 0;
+      const headerInfo = card.firstElementChild?.innerHTML || '';
+      printA4Document({
+        orientation: 'portrait',
+        docBadge: 'CREDITOR LEDGER',
+        title: 'Creditor Ledger Statement (A4)',
+        subtitle: 'Purchases & Payments Chronological Khata',
+        bodyHtml: `<div class="mb-2 border border-slate-300 p-2.5 text-[11px]">${headerInfo}</div>${tableEl ? tableEl.outerHTML : ''}`,
+        rowCount
+      });
+    };
+    window.printBrandLedgerA4 = () => {
+      const card = document.getElementById('brand-ledger-print-card');
+      if (!card) return;
+      const tableEl = card.querySelector('table');
+      const rowCount = tableEl ? tableEl.querySelectorAll('tbody tr').length : 0;
+      const titleText = card.querySelector('h3')?.textContent || 'Brand Category Ledger';
+      printA4Document({
+        orientation: 'landscape',
+        docBadge: 'BRAND CATEGORY LEDGER',
+        title: titleText,
+        subtitle: 'Auto-grouped Under Categories • Multi-Page A4',
+        bodyHtml: tableEl ? tableEl.outerHTML : card.innerHTML,
+        rowCount
+      });
+    };
+
+    window.openQuickAddCustomerModal = () => {
+      openModal(`
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-base text-slate-900">Quick Add Customer</h3>
+            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form id="quick-cust-form" class="space-y-3 text-xs">
+            <div><label class="font-semibold text-slate-700 block mb-1">Customer Name *</label><input id="qcf-name" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 outline-none" /></div>
+            <div><label class="font-semibold text-slate-700 block mb-1">Phone Number *</label><input id="qcf-phone" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 outline-none" /></div>
+            <div><label class="font-semibold text-slate-700 block mb-1">Opening Due (₹)</label><input id="qcf-due" type="number" step="0.01" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 outline-none" /></div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">Cancel</button>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 text-white font-bold">Add</button>
+            </div>
+          </form>
+        </div>
+      `);
+      document.getElementById('quick-cust-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const data = getData();
+        const newCust = {
+          id: uid('cust'),
+          name: document.getElementById('qcf-name').value.trim(),
+          shopName: '',
+          phone: document.getElementById('qcf-phone').value.trim(),
+          address: '',
+          gstn: '',
+          openingBalance: Number(document.getElementById('qcf-due').value || 0)
+        };
+        data.customers.push(newCust);
+        await saveState();
+        closeModal();
+        renderReceivedView(document.getElementById('app-main-content'));
+        showToast('Customer added!');
+      };
+    };
+
+    function renderSupplierPaymentSubTab(body) {
+      const data = getData();
+      body.innerHTML = `
+        <div class="space-y-5 fade-in">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Record Payment to Creditor Company</h3>
+                <p class="text-[11px] text-slate-500">Automatically reduces payable balance in the Creditors tab &amp; ledger</p>
+              </div>
+              <button type="button" onclick="openCreditorModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold">
+                <i class="fa-solid fa-building-circle-plus mr-1"></i>Add Company
+              </button>
+            </div>
+
+            <form id="spay-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="sm:col-span-2">
+                <label class="font-semibold text-slate-700 block mb-1">Name of Company (Creditor) *</label>
+                <select id="spay-supp" required onchange="onSupplierChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-semibold outline-none focus:border-slate-900">
+                  <option value="">-- Select Creditor Company --</option>
+                  ${data.suppliers.map(s => `<option value="${s.id}">${s.name} — Payable: ₹${getSupplierPayable(s.id).toFixed(0)}</option>`).join('')}
+                </select>
+                <p id="spay-hint" class="text-[11px] text-indigo-700 font-semibold mt-1"></p>
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Amount Pay (₹) *</label>
+                <input id="spay-amt" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-indigo-300 bg-indigo-50/40 font-extrabold text-indigo-800 outline-none" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Date *</label>
+                <input id="spay-date" type="date" required value="${todayStr()}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold outline-none" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Time *</label>
+                <input id="spay-time" type="time" required value="${nowTimeStr()}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold outline-none" />
+              </div>
+              <div>
+                <label class="font-semibold text-slate-700 block mb-1">Method *</label>
+                <select id="spay-method" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-bold outline-none">
+                  <option value="Cash">Cash</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Cheque">Cheque</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="font-semibold text-slate-700 block mb-1">Note / Bill Ref / Cheque No</label>
+                <input id="spay-note" placeholder="Optional note" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 outline-none" />
+              </div>
+              <div class="sm:col-span-3 flex justify-end pt-1">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs shadow-md flex items-center gap-2">
+                  <i class="fa-solid fa-paper-plane"></i> Save Payment &amp; Adjust Payable
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <h3 class="font-bold text-sm text-slate-900 mb-3">Recent Payment History (${data.supplierPayments.length})</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead>
+                  <tr class="bg-slate-900 text-white">
+                    <th class="py-2.5 px-3">Company</th>
+                    <th class="py-2.5 px-2.5">Date &amp; Time</th>
+                    <th class="py-2.5 px-2.5">Method</th>
+                    <th class="py-2.5 px-2.5">Note</th>
+                    <th class="py-2.5 px-2.5 text-right">Amount Paid</th>
+                    <th class="py-2.5 px-3 text-center">Undo</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${data.supplierPayments.slice().reverse().map(p => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-bold text-slate-900">${p.supplierName}</td>
+                      <td class="py-2.5 px-2.5 text-slate-600">${p.date} <span class="text-[10px] text-slate-400">${p.time || ''}</span></td>
+                      <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 font-semibold text-[10px]">${p.method || 'Cash'}</span></td>
+                      <td class="py-2.5 px-2.5 text-slate-500">${p.note || '-'}</td>
+                      <td class="py-2.5 px-2.5 text-right font-extrabold text-indigo-700">-${formatINR(p.amount)}</td>
+                      <td class="py-2.5 px-3 text-center">
+                        <button onclick="deleteSupplierPayment('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-semibold" title="Delete / Undo">
+                          <i class="fa-solid fa-rotate-left"></i> Undo
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('') || `<tr><td colspan="6" class="py-6 text-center text-slate-400">No supplier payments recorded yet.</td></tr>`}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('spay-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const suppId = document.getElementById('spay-supp').value;
+        const supp = data.suppliers.find(s => s.id === suppId);
+        if (!supp) return;
+        const amount = Number(document.getElementById('spay-amt').value || 0);
+        if (amount <= 0) return;
+
+        data.supplierPayments.push({
+          id: uid('spay'),
+          supplierId: supp.id,
+          supplierName: supp.name,
+          amount,
+          date: document.getElementById('spay-date').value || todayStr(),
+          time: document.getElementById('spay-time').value || nowTimeStr(),
+          method: document.getElementById('spay-method').value,
+          note: document.getElementById('spay-note').value.trim()
+        });
+        await saveState();
+        renderReceivedView(document.getElementById('app-main-content'));
+        showToast(`Paid ${formatINR(amount)} to ${supp.name}. Payable updated!`);
+      };
+    }
+
+    window.onSupplierChange = () => {
+      const suppId = document.getElementById('spay-supp')?.value || '';
+      const hint = document.getElementById('spay-hint');
+      if (!hint) return;
+      if (!suppId) { hint.textContent = ''; return; }
+      hint.textContent = `Current Payable Balance: ${formatINR(getSupplierPayable(suppId))}`;
+    };
+
+    window.deleteSupplierPayment = async (id) => {
+      const data = getData();
+      data.supplierPayments = data.supplierPayments.filter(p => p.id !== id);
+      await saveState();
+      renderReceivedView(document.getElementById('app-main-content'));
+      showToast('Supplier payment undone & payable restored', 'info');
+    };
+
+    // =========================================================
+    // CUSTOMER LEDGER (KHATA)
+    // =========================================================
+    function renderLedgerView(container) {
+      const data = getData();
+      if (!ledgerCustomerId && data.customers.length) ledgerCustomerId = data.customers[0].id;
+      const cust = data.customers.find(c => c.id === ledgerCustomerId);
+
+      let rows = [];
+      let running = Number(cust?.openingBalance || 0);
+      if (cust) {
+        const events = [
+          ...data.bills.filter(b => b.customerId === cust.id).map(b => ({ date: b.date, desc: `Bill ${b.billNo} (${b.type.toUpperCase()})`, debit: Number(b.total), credit: 0 })),
+          ...data.payments.filter(p => p.customerId === cust.id).map(p => ({ date: p.date, desc: `Received (${p.method || p.mode || 'Cash'}${p.time ? ' ' + p.time : ''})`, debit: 0, credit: Number(p.amount) }))
+        ].sort((a, b) => a.date.localeCompare(b.date));
+
+        rows = events.map(ev => {
+          running += ev.debit - ev.credit;
+          return { ...ev, balance: running };
+        });
+      }
+
+      container.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex-1 min-w-[200px]">
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Select Customer Khata</label>
+              <select onchange="ledgerCustomerId=this.value; renderLedgerView(document.getElementById('app-main-content'));" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold outline-none">
+                ${data.customers.map(c => `<option value="${c.id}" ${c.id === ledgerCustomerId ? 'selected' : ''}>${c.name} (${c.phone})</option>`).join('')}
+              </select>
+            </div>
+            <button onclick="printLedger()" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print Statement</button>
+          </div>
+          ${cust ? `
+          <div id="ledger-statement-card" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+            <div class="flex flex-wrap justify-between items-center pb-3 border-b border-slate-100 mb-3 gap-2">
+              <div><h3 class="font-bold text-base text-slate-900">${cust.name}</h3><p class="text-xs text-slate-500">Opening Balance: <strong>${formatINR(cust.openingBalance)}</strong></p></div>
+              <div class="text-right"><div class="text-[11px] font-semibold text-slate-400">Net Closing Balance</div><div class="text-lg font-extrabold ${running > 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatINR(running)}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left">
+                <thead><tr class="bg-slate-50 border-y border-slate-200 text-slate-600"><th class="py-2 px-2">Date</th><th class="py-2 px-2">Particulars</th><th class="py-2 px-2 text-right">Debit (Bill)</th><th class="py-2 px-2 text-right">Credit (Paid)</th><th class="py-2 px-2 text-right">Balance</th></tr></thead>
+                <tbody>${rows.map(r => `<tr class="border-b border-slate-100"><td class="py-2 px-2">${r.date}</td><td class="py-2 px-2 font-medium">${r.desc}</td><td class="py-2 px-2 text-right text-rose-600">${r.debit ? formatINR(r.debit) : '-'}</td><td class="py-2 px-2 text-right text-emerald-600">${r.credit ? formatINR(r.credit) : '-'}</td><td class="py-2 px-2 text-right font-bold">${formatINR(r.balance)}</td></tr>`).join('') || '<tr><td colspan="5" class="py-6 text-center text-slate-400">No transactions yet.</td></tr>'}</tbody>
+              </table>
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
+    }
+    window.renderLedgerView = renderLedgerView;
+
+    window.printLedger = () => {
+      const card = document.getElementById('ledger-statement-card');
+      if (!card) return;
+      const tableEl = card.querySelector('table');
+      const rowCount = tableEl ? tableEl.querySelectorAll('tbody tr').length : 0;
+      const headerInfo = card.firstElementChild?.innerHTML || '';
+      printA4Document({
+        orientation: 'portrait',
+        docBadge: 'CUSTOMER LEDGER',
+        title: 'Customer Khata Statement (A4)',
+        subtitle: 'Bills & Receipts Chronological Ledger',
+        bodyHtml: `<div class="mb-2 border border-slate-300 p-2.5 text-[11px]">${headerInfo}</div>${tableEl ? tableEl.outerHTML : ''}`,
+        rowCount
+      });
+    };
+
+    // =========================================================
+    // REPORT VIEW
+    // =========================================================
+    function renderReportView(container) {
+      const data = getData();
+      const today = todayStr();
+      const month = today.slice(0, 7);
+      const filterFn = (dateStr) => reportFilter === 'today' ? dateStr === today : reportFilter === 'month' ? (dateStr || '').startsWith(month) : true;
+      const bills = data.bills.filter(b => filterFn(b.date));
+      const pays = data.payments.filter(p => filterFn(p.date));
+      const spays = data.supplierPayments.filter(p => filterFn(p.date));
+      const exps = data.expenses.filter(e => filterFn(e.date));
+      const purs = (data.purchases || []).filter(p => filterFn(p.date));
+      const normalSum = bills.filter(b => b.type === 'normal').reduce((s, b) => s + Number(b.total), 0);
+      const gstSum = bills.filter(b => b.type === 'gst').reduce((s, b) => s + Number(b.total), 0);
+      const nbrandSum = bills.filter(b => b.type === 'nbrand').reduce((s, b) => s + Number(b.total), 0);
+      const purSum = purs.reduce((s, p) => s + Number(p.subtotal || 0), 0);
+      const recSum = pays.reduce((s, p) => s + Number(p.amount), 0);
+      const spaySum = spays.reduce((s, p) => s + Number(p.amount), 0);
+      const expSum = exps.reduce((s, e) => s + Number(e.amount), 0);
+      const netCash = recSum - spaySum - expSum;
+
+      container.innerHTML = `
+        <div class="space-y-4 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">Business Report</h2>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex bg-white p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+                <button onclick="reportFilter='today'; renderReportView(document.getElementById('app-main-content'));" class="px-3 py-1.5 rounded-lg ${reportFilter === 'today' ? 'bg-teal-700 text-white' : 'text-slate-600'}">Today</button>
+                <button onclick="reportFilter='month'; renderReportView(document.getElementById('app-main-content'));" class="px-3 py-1.5 rounded-lg ${reportFilter === 'month' ? 'bg-teal-700 text-white' : 'text-slate-600'}">This Month</button>
+                <button onclick="reportFilter='all'; renderReportView(document.getElementById('app-main-content'));" class="px-3 py-1.5 rounded-lg ${reportFilter === 'all' ? 'bg-teal-700 text-white' : 'text-slate-600'}">All Time</button>
+              </div>
+              <button onclick="printReportA4()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-print"></i> Print A4
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">Normal Bills</div><div class="text-lg font-extrabold text-teal-700 mt-1">${formatINR(normalSum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">GST Bills</div><div class="text-lg font-extrabold text-sky-700 mt-1">${formatINR(gstSum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">N Brand Bills</div><div class="text-lg font-extrabold text-amber-700 mt-1">${formatINR(nbrandSum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">Total Purchases</div><div class="text-lg font-extrabold text-violet-700 mt-1">${formatINR(purSum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">Amount Received</div><div class="text-lg font-extrabold text-emerald-600 mt-1">${formatINR(recSum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">Creditor Paid</div><div class="text-lg font-extrabold text-indigo-700 mt-1">${formatINR(spaySum)}</div></div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><div class="text-xs text-slate-500">Expenses</div><div class="text-lg font-extrabold text-rose-600 mt-1">${formatINR(expSum)}</div></div>
+            <div class="bg-slate-900 text-white p-4 rounded-2xl shadow-md border-b-2 border-amber-400 col-span-2 sm:col-span-2"><div class="text-xs text-teal-200">Net Cash in Hand (Received - Creditor Paid - Expenses)</div><div class="text-xl font-extrabold mt-1">${formatINR(netCash)}</div></div>
+          </div>
+        </div>
+      `;
+    }
+    window.renderReportView = renderReportView;
+
+    window.printReportA4 = () => {
+      const data = getData();
+      const today = todayStr();
+      const month = today.slice(0, 7);
+      const filterFn = (dateStr) => reportFilter === 'today' ? dateStr === today : reportFilter === 'month' ? (dateStr || '').startsWith(month) : true;
+      const bills = data.bills.filter(b => filterFn(b.date));
+      const pays = data.payments.filter(p => filterFn(p.date));
+      const spays = data.supplierPayments.filter(p => filterFn(p.date));
+      const exps = data.expenses.filter(e => filterFn(e.date));
+      const purs = (data.purchases || []).filter(p => filterFn(p.date));
+      const rows = [
+        ['Normal Bills', bills.filter(b => b.type === 'normal').reduce((s, b) => s + Number(b.total), 0)],
+        ['GST Bills', bills.filter(b => b.type === 'gst').reduce((s, b) => s + Number(b.total), 0)],
+        ['N Brand Bills', bills.filter(b => b.type === 'nbrand').reduce((s, b) => s + Number(b.total), 0)],
+        ['Total Purchases', purs.reduce((s, p) => s + Number(p.subtotal || 0), 0)],
+        ['Amount Received', pays.reduce((s, p) => s + Number(p.amount), 0)],
+        ['Creditor Paid', spays.reduce((s, p) => s + Number(p.amount), 0)],
+        ['Expenses', exps.reduce((s, e) => s + Number(e.amount), 0)]
+      ];
+      const netCash = rows[4][1] - rows[5][1] - rows[6][1];
+      printA4Document({
+        orientation: 'portrait',
+        docBadge: 'BUSINESS REPORT',
+        title: `Business Summary (${reportFilter.toUpperCase()})`,
+        bodyHtml: `
+          <table class="w-full text-xs border-collapse border border-slate-800">
+            <thead><tr class="bg-slate-100"><th class="border border-slate-800 p-2 text-left">Metric</th><th class="border border-slate-800 p-2 text-right">Amount</th></tr></thead>
+            <tbody>${rows.map(([k, v]) => `<tr><td class="border border-slate-800 p-2 font-semibold">${k}</td><td class="border border-slate-800 p-2 text-right font-bold">${formatINR(v)}</td></tr>`).join('')}</tbody>
+          </table>
+        `,
+        summaryHtml: `<div class="border border-slate-800 p-2.5 text-xs font-black flex justify-between"><span>Net Cash in Hand</span><span>${formatINR(netCash)}</span></div>`,
+        rowCount: rows.length
+      });
+    };
+    }
+
+    // =========================================================
+    // SETTING VIEW
+    // =========================================================
+    function renderSettingView(container) {
+      const comp = getActiveCompany();
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-bold text-sm text-slate-900">Expense History (${data.expenses.length})</h3>
+              <button onclick="printExpenseStatementA4()" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold flex items-center gap-1"><i class="fa-solid fa-print"></i> Print A4</button>
+            </div>
+            <div class="space-y-2">${data.expenses.slice().reverse().map(e => `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100"><div><div class="font-bold text-xs text-slate-900">${e.category}</div><div class="text-[11px] text-slate-500">${e.date} ${e.note ? '• ' + e.note : ''}</div></div><div class="font-extrabold text-sm text-rose-600">-${formatINR(e.amount)}</div></div>`).join('') || '<p class="text-xs text-slate-400 text-center py-4">No expenses recorded yet.</p>'}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('exp-form').onsubmit = async (e) => {
+        e.preventDefault();
+        data.expenses.push({ id: uid('exp'), date: document.getElementById('exp-date').value || todayStr(), category: document.getElementById('exp-cat').value, amount: Number(document.getElementById('exp-amt').value || 0), note: document.getElementById('exp-note').value.trim() });
+        await saveState();
+        renderExpenseView(container);
+        showToast('Expense saved!');
+      };
+    }
+
+    window.printExpenseStatementA4 = () => {
+      const data = getData();
+      const exps = data.expenses.slice().reverse();
+      const totalExp = exps.reduce((s, e) => s + Number(e.amount || 0), 0);
+      printA4Document({
+        orientation: 'portrait',
+        docBadge: 'EXPENSE STATEMENT',
+        title: 'Daily Expense Statement (A4)',
+        bodyHtml: `
+          <table class="w-full text-xs border-collapse border border-slate-800">
+            <thead><tr class="bg-slate-100"><th class="border border-slate-800 p-2 text-left">Date</th><th class="border border-slate-800 p-2 text-left">Category</th><th class="border border-slate-800 p-2 text-left">Note</th><th class="border border-slate-800 p-2 text-right">Amount</th></tr></thead>
+            <tbody>${exps.map(e => `<tr><td class="border border-slate-800 p-2">${e.date}</td><td class="border border-slate-800 p-2 font-semibold">${e.category}</td><td class="border border-slate-800 p-2">${e.note || '-'}</td><td class="border border-slate-800 p-2 text-right font-bold text-rose-700">${formatINR(e.amount)}</td></tr>`).join('')}</tbody>
+          </table>
+        `,
+        summaryHtml: `<div class="border border-slate-800 p-2.5 text-xs font-black flex justify-between"><span>Total Expenses</span><span>${formatINR(totalExp)}</span></div>`,
+        rowCount: exps.length
+      });
+    };
+    }
+
+    window.exportBackupJSON = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ASTHA_ELECTRIC_backup_${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded!');
+    };
+
+    window.importBackupJSON = (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.companies && parsed.companyData) {
+            state.companies = parsed.companies;
+            state.companyData = parsed.companyData;
+            state.activeCompanyId = parsed.activeCompanyId || parsed.companies[0]?.id || '';
+            await saveState();
+            showToast('Backup restored successfully!');
+            openTab('dashboard');
+          } else {
+            showToast('Invalid backup file format', 'error');
+          }
+        } catch (err) {
+          showToast('Failed to read backup file', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // Modal Helpers
+    window.openModal = (html) => {
+      document.getElementById('modal-content').innerHTML = html;
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.remove('hidden');
+      ov.classList.add('flex');
+    };
+    window.closeModal = () => {
+      const ov = document.getElementById('modal-overlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebase();
+
+      // Pre-fill last remembered email
+      const savedEmail = localStorage.getItem(LAST_EMAIL_KEY);
+      if (savedEmail) {
+        document.getElementById('login-email').value = savedEmail;
+      }
+
+      document.getElementById('login-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const password = document.getElementById('login-password').value;
+        const remember = document.getElementById('login-remember').checked;
+        if (!email || !password) return;
+
+        const btn = document.getElementById('btn-login-submit');
+        btn.disabled = true;
+        document.getElementById('login-error').classList.add('hidden');
+
+        try {
+          if (auth && isCloudReady) {
+            if (authMode === 'signup') {
+              const cred = await createUserWithEmailAndPassword(auth, email, password);
+              fbUser = cred.user;
+            } else {
+              const cred = await signInWithEmailAndPassword(auth, email, password);
+              fbUser = cred.user;
+            }
+          }
+          if (remember) localStorage.setItem(LAST_EMAIL_KEY, email);
+          else localStorage.removeItem(LAST_EMAIL_KEY);
+
+          state.userEmail = email;
+          await loadAndSubscribeState(email);
+          openCompanyScreen();
+          showToast(authMode === 'signup' ? 'Account created & cloud sync active!' : 'Logged in & data synced!');
+        } catch (err) {
+          console.warn('Auth error:', err);
+          if (err.code === 'auth/email-already-in-use') {
+            showLoginError('This Email ID already has an account. Switch to Log In.');
+          } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+            showLoginError('Incorrect Email ID or Password.');
+          } else if (err.code === 'auth/weak-password') {
+            showLoginError('Password must be at least 6 characters.');
+          } else {
+            // Offline / fallback login by email scope
+            if (remember) localStorage.setItem(LAST_EMAIL_KEY, email);
+            state.userEmail = email;
+            await loadAndSubscribeState(email);
+            openCompanyScreen();
+            showToast('Opened offline workspace for ' + email, 'info');
+          }
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      document.getElementById('btn-demo-login').onclick = async () => {
+        state.userEmail = 'admin@asthaelectric.com';
+        document.getElementById('login-email').value = state.userEmail;
+        await loadAndSubscribeState(state.userEmail);
+        openCompanyScreen();
+      };
+
+      document.getElementById('create-company-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const compId = uid('comp');
+        const newComp = {
+          id: compId,
+          name: document.getElementById('cc-name').value.trim(),
+          address: document.getElementById('cc-address').value.trim(),
+          phone: document.getElementById('cc-phone').value.trim(),
+          gstn: document.getElementById('cc-gstn').value.trim().toUpperCase()
+        };
+        state.companies.push(newComp);
+        state.companyData[compId] = createSeedCompanyData();
+        state.activeCompanyId = compId;
+        await saveState();
+        toggleCreateCompanyForm(false);
+        selectCompany(compId);
+        showToast('Company created & opened!');
+      };
+    });
+  </script>
+</body>
+</html>
